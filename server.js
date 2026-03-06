@@ -33,6 +33,7 @@ app.post('/api/connect', async (req, res) => {
             database: database || process.env.MYSQL_DATABASE || undefined,
             waitForConnections: true,
             connectionLimit: 5,
+            ssl: { rejectUnauthorized: false },
         });
 
         const conn = await pool.getConnection();
